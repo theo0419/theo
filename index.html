@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💌 예비 청첩장 💌</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Do+Hyeon&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f4f5; /* 부드러운 배경 */
+            overflow-x: hidden;
+        }
+        .elegant-font {
+            font-family: 'Noto Serif KR', serif;
+        }
+        .b-font {
+            font-family: 'Do Hyeon', sans-serif;
+        }
+        /* 깜빡임 효과 */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .animate-blink {
+            animation: blink 1s infinite;
+        }
+        /* 위아래 둥둥 떠다니는 효과 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-float {
+            animation: float 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="text-gray-800 min-h-screen flex items-center justify-center p-4">
+
+    <!-- 모바일 컨테이너 (우아한 아치형 청첩장 느낌) -->
+    <div class="bg-[#fdfbf7] w-full max-w-md mx-auto border border-gray-200 rounded-t-[100px] rounded-b-3xl overflow-hidden relative shadow-lg pb-10">
+        
+        <!-- 상단 장식 대체 -->
+        <div class="h-12 w-full bg-pink-50 rounded-t-[100px]"></div>
+
+        <!-- 헤더 -->
+        <div class="text-center pt-8 pb-6 px-4 relative">
+            <p class="elegant-font text-pink-400 text-sm tracking-[0.3em] mb-2">SAVE THE DATE</p>
+            <h1 class="elegant-font text-4xl text-gray-800 mb-4">
+                전태우 <span class="text-pink-300 mx-1">&</span> 최혜영
+            </h1>
+            <div class="b-font text-red-500 text-lg animate-blink border border-red-200 bg-red-50 rounded-full px-4 py-1 inline-block mt-2 shadow-sm">
+                🚨 경고: 정식 청첩장 아님 🚨
+            </div>
+        </div>
+
+        <!-- 사진 영역 -->
+        <div class="mx-6 my-2 bg-gray-100 border border-gray-200 h-64 flex items-center justify-center relative overflow-hidden rounded-t-full rounded-b-xl shadow-inner">
+            <div class="text-center z-10 b-font">
+                <span class="text-6xl mb-3 block opacity-80">🤷‍♂️🤷‍♀️</span>
+                <p class="text-gray-500 text-lg px-2 leading-relaxed">
+                    [대충 엄청 예쁘고<br>비싼 돈 주고 찍을<br>웨딩 사진 들어갈 자리]
+                </p>
+            </div>
+        </div>
+
+        <!-- 얌전한 척 하는 병맛 멘트 (수정됨) -->
+        <div class="px-6 py-8 text-center leading-relaxed space-y-6 elegant-font text-gray-700">
+            <p class="text-lg">
+                새로운 출발을 앞두고,<br>
+                소중한 분들을 모시고자 합니다.
+            </p>
+            
+            <div class="b-font text-xl text-gray-800 bg-pink-50 p-5 rounded-2xl shadow-sm space-y-4 border border-pink-100">
+                <p>...라고 쓸 줄 알았지?</p>
+                <p class="text-base text-gray-600 leading-relaxed">
+                    번듯한 청첩장을 주면서<br>밥을 사야 하는 것이 도리이나,<br>
+                    우리 게으름방귀들이 아직<br>청첩장을 뽑지 못했음.
+                </p>
+                <p class="text-base text-black font-bold bg-white p-2 rounded-lg">
+                    하지만 너희들의 주말 스케줄을<br>선점하기 위해<br>이 급조한 청첩장을 먼저 들이민다.
+                </p>
+            </div>
+        </div>
+
+        <!-- 팩트 체크 (진짜 정보) -->
+        <div class="mx-6 my-2 border-t border-b border-gray-200 py-6">
+            <h3 class="elegant-font text-lg text-pink-500 mb-4 text-center tracking-widest">WEDDING INVITATION</h3>
+            <ul class="elegant-font text-lg space-y-3 text-center text-gray-800">
+                <li><strong>2026. 09. 19 (토) 오후 2:30</strong></li>
+                <li><strong>발산 베뉴지홀</strong></li>
+            </ul>
+            <!-- 축의금 멘트 제거됨 -->
+        </div>
+
+        <!-- 청첩장 모임 메뉴 투표 -->
+        <div class="px-6 mt-10 b-font">
+            <h3 class="text-2xl text-center mb-6 text-gray-800">🍽️ 청첩장 모임 메뉴 선택 🍽️</h3>
+            
+            <div class="space-y-3">
+                <button onclick="showModal('meat')" class="w-full bg-white hover:bg-red-50 text-red-600 border border-red-200 py-3 px-4 rounded-xl shadow-sm text-lg transition-all active:scale-95">
+                    🥩 고기 사주면 나감
+                </button>
+                <button onclick="showModal('western')" class="w-full bg-white hover:bg-pink-50 text-pink-600 border border-pink-200 py-3 px-4 rounded-xl shadow-sm text-lg transition-all active:scale-95">
+                    🍝 양식 사주면 나감
+                </button>
+                <button onclick="showModal('chinese')" class="w-full bg-white hover:bg-orange-50 text-orange-600 border border-orange-200 py-3 px-4 rounded-xl shadow-sm text-lg transition-all active:scale-95">
+                    🥟 중식 사주면 나감
+                </button>
+                
+                <!-- 도망가는 버튼 -->
+                <div class="relative h-16 w-full mt-2">
+                    <button id="runaway-btn" onclick="showModal('run')" class="absolute left-0 w-full bg-gray-100 text-gray-400 border border-gray-200 py-3 px-4 rounded-xl text-lg transition-all duration-200">
+                        🙅‍♂️ 바빠서 안 나감 (클릭불가)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 커스텀 모달 (경고창 대체) -->
+    <div id="custom-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white w-11/12 max-w-sm border border-gray-200 p-8 rounded-3xl shadow-2xl transform scale-95 transition-transform duration-300" id="modal-content-box">
+            <h2 id="modal-title" class="b-font text-3xl mb-4 text-center text-pink-500"></h2>
+            <p id="modal-message" class="b-font text-lg text-center mb-8 text-gray-700 leading-relaxed"></p>
+            <button onclick="closeModal()" class="w-full bg-gray-800 text-white py-3 rounded-xl b-font text-lg hover:bg-gray-900 transition-colors">
+                확인 (카톡으로 일정 잡자)
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 모달 관련 로직
+        const modal = document.getElementById('custom-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        const modalContentBox = document.getElementById('modal-content-box');
+
+        const responses = {
+            meat: {
+                title: "역시 고기지! 🥩",
+                message: "고기는 언제나 옳다.<br>든든하게 배 채우면서<br>진짜 청첩장 줄게! 일정 비워놔!"
+            },
+            western: {
+                title: "오~ 분위기! 🍝",
+                message: "파스타에 피자 썰면서<br>우아하게 청첩장 전달 간다!<br>당장 날짜 잡자!"
+            },
+            chinese: {
+                title: "탁월한 선택! 🥟",
+                message: "짜장면에 탕수육은 못 참지~<br>칭따오도 한 잔? 🍻<br>빨리 스케줄 보내라!"
+            },
+            run: {
+                title: "거절은 거절한다 🔫",
+                message: "어딜 도망가려고?<br>너는 내 손바닥 안이다.<br>당장 카톡으로 스케줄 보내라."
+            }
+        };
+
+        function showModal(type) {
+            modalTitle.innerHTML = responses[type].title;
+            modalMessage.innerHTML = responses[type].message;
+            
+            modal.classList.remove('hidden');
+            // 약간의 딜레이를 주어 애니메이션 효과 적용
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContentBox.classList.remove('scale-95');
+                modalContentBox.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContentBox.classList.remove('scale-100');
+            modalContentBox.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // '안 나감' 버튼 도망가는 로직 (PC용 hover, Mobile용 touch)
+        const runawayBtn = document.getElementById('runaway-btn');
+        let runCount = 0;
+
+        function moveButton() {
+            if (runCount > 5) {
+                runawayBtn.innerHTML = "알았어.. 놔줄게 (뻥임)";
+                return;
+            }
+            
+            // 버튼을 임의의 X, Y 좌표로 이동시킴
+            const moveX = (Math.random() - 0.5) * 150; // -75px ~ 75px
+            const moveY = (Math.random() - 0.5) * 50;  // -25px ~ 25px
+            
+            runawayBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            runawayBtn.innerHTML = "어딜 눌러? 못 누르지롱 😜";
+            runawayBtn.classList.remove('bg-gray-400');
+            runawayBtn.classList.add('bg-red-400');
+            
+            runCount++;
+            
+            // 원래 자리로 돌아오기
+            setTimeout(() => {
+                runawayBtn.style.transform = `translate(0px, 0px)`;
+            }, 800);
+        }
+
+        runawayBtn.addEventListener('mouseenter', moveButton);
+        runawayBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // 기본 터치(클릭) 방지
+            moveButton();
+            // 모바일에서는 몇 번 도망가다 결국 모달 띄우기
+            if(runCount > 3) showModal('run');
+        });
+    </script>
+</body>
+</html>
